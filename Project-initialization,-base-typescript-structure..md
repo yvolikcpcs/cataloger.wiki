@@ -5,7 +5,8 @@
 2. Adding folders for basic Typescript structure.
 
 ./src/data - mocked data for entities.
-./src/models - Book, Car, Paining
+./src/models - Book, Car, Painting
+
 ```js
 export interface Book {
   id: number;
@@ -13,6 +14,7 @@ export interface Book {
   author: string;
   year: number;
 }
+
 export interface Car {
   id: number;
   brand: string;
@@ -22,6 +24,7 @@ export interface Car {
   fuelType: FuelType;
   isUsed: boolean;
 }
+
 export interface Painting {
   id: number;
   title: string;
