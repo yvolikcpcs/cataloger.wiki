@@ -1,3 +1,5 @@
+# TypeScript Features Used
+
 ## 1) Interfaces & Type Aliases
 - **Interfaces** for domain entities: `Book`, `Car`, `Painting`, `Recipe`, `User`.
 - **Type aliases** for unions and shared shapes: `FuelType`, `Address`, `Dimensions`, `HasId`, `Column<T>`.
@@ -169,32 +171,32 @@ export class RepoFactory {
 ### Repository Pattern
 - **Where:** `src/core/repo/Repository.ts`, `ApiRepository.ts`  
 - **What it solves:** unified CRUD contract for any entity `T`.  
-- **TS angle:** `Repository<T>`, `T['id']`, `Partial<T>` keep all calls typed.
+- **TS note:** `Repository<T>`, `T['id']`, `Partial<T>` keep all calls typed.
 
 ### Factory Pattern
 - **Where:** `src/core/repo/RepoFactory.ts`  
 - **What it solves:** single creation point + caching per `resource`.  
-- **TS angle:** `get<T extends HasId>()` returns `Repository<T>` bound to the entity.
+- **TS note:** `get<T extends HasId>()` returns `Repository<T>` bound to the entity.
 
 ### Generic Hooks
 - **Where:** `useRepoBase`, `useRepoData`, `useRepoItem`  
 - **What it solves:** reusable data lifecycle (load/error/state) for any `T`.  
-- **TS angle:** hooks are generic and keep types from repo to UI.
+- **TS note:** hooks are generic and keep types from repo to UI.
 
 ### Generic UI via Configuration
 - **Where:** `GenericPage<T>`, `GenericDetailsPage<T>`, `Table<T>`  
 - **What it solves:** one table/details for all entities by passing typed configs.  
-- **TS angle:** `keyof T` in `Column<T>`/`DetailField<T>` prevents invalid keys.
+- **TS note:** `keyof T` in `Column<T>`/`DetailField<T>` prevents invalid keys.
 
 ### Debounced Input Hook
 - **Where:** `useDebounced` + `TableSearch` usage in `GenericPage`  
 - **What it solves:** avoids extra renders and API calls while typing.  
-- **TS angle:** `useDebounced<T>` is generic and preserves the input type.
+- **TS note:** `useDebounced<T>` is generic and preserves the input type.
 
 ### Sorting Strategy with Accessors
 - **Where:** `utils/sortData.ts`  
 - **What it solves:** sort by raw field or computed value (`sortAccessor`).  
-- **TS angle:** `Column<T>['sortAccessor']` is strictly typed; `normalize` uses narrowing.
+- **TS note:** `Column<T>['sortAccessor']` is strictly typed; `normalize` uses narrowing.
 
 ### Barrel Exports
 - **Where:** `features/catalog/index.ts`, `core/repo/index.ts`, `entities/index.ts`, `shared/ui/index.ts`  
